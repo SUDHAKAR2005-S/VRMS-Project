@@ -1,0 +1,1606 @@
+/* ==========================================
+   SAIL VRMS - MY VEHICLE REQUESTS
+   CORPORATE NAVY / STEEL BLUE THEME
+   STICKY HEADER ENABLED
+========================================== */
+
+:root {
+
+    --navy: #0a1e35;
+    --navy-light: #123453;
+    --navy-medium: #194b73;
+
+    --blue: #247bb5;
+    --blue-light: #eaf4fb;
+
+    --text: #1b3047;
+    --muted: #7b8b9e;
+
+    --border: #e1e8f0;
+    --background: #f3f6fa;
+
+    --white: #ffffff;
+
+    --success: #168b65;
+    --warning: #c58b24;
+    --danger: #c43d4a;
+
+    --shadow: 0 12px 35px rgba(12, 39, 66, 0.075);
+
+}
+
+
+/* ==========================================
+   GLOBAL RESET
+========================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    font-family: 'Inter', sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 8% 15%,
+            rgba(42, 126, 181, 0.08),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            #f4f7fb,
+            #edf2f8
+        );
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+}
+
+
+svg {
+
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    flex-shrink: 0;
+
+}
+
+
+/* ==========================================
+   STICKY HEADER
+   SAME AS REQUEST FORM HEADER
+========================================== */
+
+.header {
+
+    width: 100%;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    background: linear-gradient(
+        110deg,
+        #07172b,
+        #102e4e 60%,
+        #17486d
+    );
+
+    color: #fff;
+
+    padding: 17px 5.5%;
+
+    box-shadow: 0 5px 22px rgba(5, 25, 45, 0.19);
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+}
+
+
+/* HEADER DECORATION */
+
+.header::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: -80px;
+
+    top: -120px;
+
+    width: 350px;
+
+    height: 300px;
+
+    border: 1px solid rgba(255,255,255,0.07);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 35px rgba(255,255,255,0.025),
+        0 0 0 75px rgba(255,255,255,0.02);
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+
+/* HEADER INNER */
+
+.header-inner {
+
+    max-width: 1450px;
+
+    margin: auto;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+/* ==========================================
+   BRAND
+========================================== */
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+}
+
+
+.brand-logo {
+
+    width: 55px;
+
+    height: 55px;
+
+    padding: 6px;
+
+    border-radius: 12px;
+
+    background: #fff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.16);
+
+    flex-shrink: 0;
+
+}
+
+
+.brand-logo img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+}
+
+
+.brand-text h2 {
+
+    color: #fff;
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.35px;
+
+}
+
+
+.brand-text h2 span {
+
+    font-weight: 600;
+
+}
+
+
+.brand-text p {
+
+    color: #bdcfe0;
+
+    font-size: 10px;
+
+    margin-top: 5px;
+
+    letter-spacing: 0.3px;
+
+}
+
+
+/* ==========================================
+   DASHBOARD LINK
+========================================== */
+
+.dashboard-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    color: #fff;
+
+    text-decoration: none;
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.24);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    transition: 0.25s ease;
+
+    white-space: nowrap;
+
+}
+
+
+.dashboard-link svg {
+
+    width: 17px;
+
+    height: 17px;
+
+}
+
+
+.dashboard-link:hover {
+
+    background: #fff;
+
+    color: var(--navy);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.container {
+
+    width: 92%;
+
+    max-width: 1450px;
+
+    margin: 37px auto 25px;
+
+}
+
+
+/* ==========================================
+   PAGE HEADING
+========================================== */
+
+.page-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-bottom: 26px;
+
+}
+
+
+.heading-icon {
+
+    width: 61px;
+
+    height: 61px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #102f50,
+        #247db7
+    );
+
+    color: #fff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-shadow: 0 8px 20px rgba(25, 94, 143, 0.2);
+
+    flex-shrink: 0;
+
+}
+
+
+.heading-icon i {
+
+    font-size: 25px;
+
+}
+
+
+.heading-content {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+
+.page-label {
+
+    color: #2779ae;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.8px;
+
+    display: block;
+
+    margin-bottom: 6px;
+
+}
+
+
+.heading-content h1 {
+
+    color: var(--navy);
+
+    font-size: 26px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.7px;
+
+    margin-bottom: 6px;
+
+}
+
+
+.heading-content p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================================
+   HEADING STATUS
+========================================== */
+
+.heading-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 10px 14px;
+
+    border-radius: 30px;
+
+    border: 1px solid #dce8f1;
+
+    background: rgba(255,255,255,0.8);
+
+    color: #45627d;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+}
+
+
+.status-dot {
+
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #19a477;
+
+    box-shadow: 0 0 0 4px rgba(25,164,119,0.12);
+
+    flex-shrink: 0;
+
+}
+
+
+/* ==========================================
+   ALERT MESSAGES
+========================================== */
+
+.alert-message {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 13px 16px;
+
+    margin-bottom: 20px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+.success-message {
+
+    color: #14744f;
+
+    background: #effaf5;
+
+    border: 1px solid #c8ead9;
+
+}
+
+
+.error-message {
+
+    color: #a52f3b;
+
+    background: #fff4f4;
+
+    border: 1px solid #f0c8cd;
+
+}
+
+
+/* ==========================================
+   SUMMARY CARDS
+========================================== */
+
+.stats-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 19px;
+
+    margin-bottom: 27px;
+
+}
+
+
+.stat-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 22px 20px;
+
+    background: #fff;
+
+    border: 1px solid #e4ebf2;
+
+    border-radius: 13px;
+
+    box-shadow: 0 7px 23px rgba(12, 39, 66, 0.045);
+
+    transition: 0.25s ease;
+
+    min-width: 0;
+
+}
+
+
+.stat-card:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow);
+
+}
+
+
+/* STAT ICON */
+
+.stat-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+}
+
+
+.stat-icon i {
+
+    font-size: 19px;
+
+}
+
+
+/* TOTAL */
+
+.total-card .stat-icon {
+
+    background: #eaf4fb;
+
+    color: #247bb5;
+
+}
+
+
+/* APPROVED */
+
+.approved-card .stat-icon {
+
+    background: #e8f7ef;
+
+    color: #168b65;
+
+}
+
+
+/* PENDING */
+
+.pending-card .stat-icon {
+
+    background: #fff6e6;
+
+    color: #c58b24;
+
+}
+
+
+/* REJECTED */
+
+.rejected-card .stat-icon {
+
+    background: #fff0f1;
+
+    color: #c43d4a;
+
+}
+
+
+/* STAT DETAILS */
+
+.stat-details {
+
+    min-width: 0;
+
+}
+
+
+.stat-details p {
+
+    color: #73869a;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    margin-bottom: 5px;
+
+}
+
+
+.stat-details h2 {
+
+    color: var(--navy);
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    margin-bottom: 4px;
+
+}
+
+
+.stat-details span {
+
+    color: #9aa7b5;
+
+    font-size: 9px;
+
+}
+
+
+/* ==========================================
+   REQUEST HISTORY CARD
+========================================== */
+
+.requests-card {
+
+    background: #fff;
+
+    border: 1px solid #e1e8f0;
+
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+
+}
+
+
+/* REQUEST CARD HEADER */
+
+.requests-card-header {
+
+    padding: 25px 28px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    border-bottom: 1px solid #edf1f5;
+
+}
+
+
+.card-overline {
+
+    display: block;
+
+    color: #287bad;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.6px;
+
+    margin-bottom: 7px;
+
+}
+
+
+.requests-card-header h2 {
+
+    color: var(--navy);
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    margin-bottom: 6px;
+
+}
+
+
+.requests-card-header p {
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    line-height: 1.6;
+
+}
+
+
+/* REQUEST COUNT */
+
+.request-count {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 13px;
+
+    background: #edf5fb;
+
+    color: #236b9e;
+
+    border-radius: 8px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+
+}
+
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.table-container {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+table {
+
+    width: 100%;
+
+    min-width: 950px;
+
+    border-collapse: collapse;
+
+}
+
+
+/* TABLE HEADER */
+
+thead {
+
+    background: #f5f8fb;
+
+}
+
+
+thead th {
+
+    padding: 15px 17px;
+
+    color: #62778c;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.55px;
+
+    text-align: left;
+
+    white-space: nowrap;
+
+    border-bottom: 1px solid #e8edf2;
+
+}
+
+
+/* TABLE BODY */
+
+tbody td {
+
+    padding: 16px 17px;
+
+    color: #53687d;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    border-bottom: 1px solid #edf1f5;
+
+    white-space: nowrap;
+
+}
+
+
+tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+tbody tr {
+
+    transition: background 0.2s ease;
+
+}
+
+
+tbody tr:hover {
+
+    background: #f8fbfd;
+
+}
+
+
+/* SERIAL NUMBER */
+
+.serial-number {
+
+    width: 27px;
+
+    height: 27px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 7px;
+
+    background: #edf4f9;
+
+    color: #315e80;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+}
+
+
+/* DATE CELL */
+
+.date-cell,
+.vehicle-name {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+.date-cell i {
+
+    color: #7d9ab1;
+
+}
+
+
+/* VEHICLE NAME */
+
+.vehicle-name {
+
+    color: #294963;
+
+    font-weight: 700;
+
+}
+
+
+.vehicle-name i {
+
+    color: #3684b5;
+
+}
+
+
+/* DESTINATION */
+
+.destination-text {
+
+    color: #53687d;
+
+}
+
+
+/* ==========================================
+   STATUS BADGES
+========================================== */
+
+.status-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 7px 11px;
+
+    border-radius: 30px;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+}
+
+
+.status-badge.approved {
+
+    color: #168b65;
+
+    background: #e8f7ef;
+
+    border: 1px solid #c9ebd8;
+
+}
+
+
+.status-badge.pending {
+
+    color: #b17a19;
+
+    background: #fff6e6;
+
+    border: 1px solid #f1dfb6;
+
+}
+
+
+.status-badge.rejected {
+
+    color: #c43d4a;
+
+    background: #fff0f1;
+
+    border: 1px solid #f1cdd1;
+
+}
+
+
+/* ==========================================
+   TRACK APPROVAL BUTTON
+========================================== */
+
+.track-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 9px 12px;
+
+    border-radius: 7px;
+
+    color: #236b9e;
+
+    background: #edf5fb;
+
+    border: 1px solid #d6e8f5;
+
+    text-decoration: none;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    transition: 0.22s ease;
+
+}
+
+
+.track-btn:hover {
+
+    color: #fff;
+
+    background: #1d659a;
+
+    border-color: #1d659a;
+
+    transform: translateY(-1px);
+
+}
+
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.empty-state {
+
+    padding: 65px 20px;
+
+    text-align: center;
+
+    white-space: normal;
+
+}
+
+
+.empty-icon {
+
+    width: 65px;
+
+    height: 65px;
+
+    margin: 0 auto 17px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background: #edf5fb;
+
+    color: #397fae;
+
+}
+
+
+.empty-icon i {
+
+    font-size: 26px;
+
+}
+
+
+.empty-state h3 {
+
+    color: #193953;
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    margin-bottom: 8px;
+
+}
+
+
+.empty-state p {
+
+    color: #8997a7;
+
+    font-size: 11px;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* CREATE REQUEST BUTTON */
+
+.create-request-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 11px 17px;
+
+    border-radius: 8px;
+
+    color: #fff;
+
+    background: linear-gradient(
+        110deg,
+        #102e4e,
+        #1b6da7
+    );
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    transition: 0.2s ease;
+
+}
+
+
+.create-request-btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 15px rgba(23, 91, 140, 0.2);
+
+}
+
+
+/* ==========================================
+   PAGE FOOTER
+========================================== */
+
+.page-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 22px 4px 10px;
+
+    color: #8997a6;
+
+    font-size: 9px;
+
+}
+
+
+.page-footer span {
+
+    color: #9aa7b5;
+
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .stats-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* ==========================================
+   SMALL TABLET
+========================================== */
+
+@media (max-width: 850px) {
+
+    .container {
+
+        width: 94%;
+
+        margin-top: 29px;
+
+    }
+
+
+    .heading-content h1 {
+
+        font-size: 23px;
+
+    }
+
+
+    .requests-card-header {
+
+        padding: 22px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 650px) {
+
+
+    /* HEADER */
+
+    .header {
+
+        padding: 13px 4%;
+
+    }
+
+
+    .header-inner {
+
+        flex-wrap: wrap;
+
+        gap: 13px;
+
+    }
+
+
+    .brand {
+
+        gap: 10px;
+
+    }
+
+
+    .brand-logo {
+
+        width: 45px;
+
+        height: 45px;
+
+    }
+
+
+    .brand-text h2 {
+
+        font-size: 12px;
+
+    }
+
+
+    .brand-text p {
+
+        font-size: 9px;
+
+    }
+
+
+    .dashboard-link {
+
+        margin-left: auto;
+
+        padding: 9px 11px;
+
+        font-size: 10px;
+
+    }
+
+
+    /* CONTAINER */
+
+    .container {
+
+        width: 92%;
+
+        margin-top: 24px;
+
+    }
+
+
+    /* PAGE HEADING */
+
+    .page-heading {
+
+        align-items: flex-start;
+
+        gap: 12px;
+
+        flex-wrap: wrap;
+
+    }
+
+
+    .heading-icon {
+
+        width: 49px;
+
+        height: 49px;
+
+    }
+
+
+    .heading-icon i {
+
+        font-size: 21px;
+
+    }
+
+
+    .heading-content h1 {
+
+        font-size: 20px;
+
+    }
+
+
+    .heading-content p {
+
+        font-size: 10px;
+
+    }
+
+
+    .heading-status {
+
+        margin-left: 61px;
+
+        padding: 8px 11px;
+
+        font-size: 9px;
+
+    }
+
+
+    /* SUMMARY CARDS */
+
+    .stats-grid {
+
+        gap: 11px;
+
+    }
+
+
+    .stat-card {
+
+        padding: 15px 12px;
+
+        gap: 10px;
+
+    }
+
+
+    .stat-icon {
+
+        width: 38px;
+
+        height: 38px;
+
+    }
+
+
+    .stat-icon i {
+
+        font-size: 15px;
+
+    }
+
+
+    .stat-details h2 {
+
+        font-size: 21px;
+
+    }
+
+
+    .stat-details p {
+
+        font-size: 9px;
+
+    }
+
+
+    .stat-details span {
+
+        font-size: 8px;
+
+    }
+
+
+    /* REQUEST HEADER */
+
+    .requests-card-header {
+
+        padding: 19px 16px;
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+
+    .requests-card-header h2 {
+
+        font-size: 16px;
+
+    }
+
+
+    .request-count {
+
+        font-size: 9px;
+
+    }
+
+
+    /* REQUEST TABLE */
+
+    .table-container {
+
+        overflow-x: auto;
+
+    }
+
+
+    table {
+
+        min-width: 900px;
+
+    }
+
+
+    /* FOOTER */
+
+    .page-footer {
+
+        flex-direction: column;
+
+        text-align: center;
+
+        gap: 7px;
+
+    }
+
+}
+
+
+/* ==========================================
+   EXTRA SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+
+    .brand-text h2 {
+
+        font-size: 10px;
+
+    }
+
+
+    .brand-text p {
+
+        font-size: 8px;
+
+    }
+
+
+    .dashboard-link {
+
+        font-size: 9px;
+
+        padding: 8px;
+
+    }
+
+
+    .heading-content h1 {
+
+        font-size: 18px;
+
+    }
+
+
+    .stats-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .stat-card {
+
+        padding: 17px;
+
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+button:focus-visible,
+a:focus-visible {
+
+    outline: 3px solid rgba(54, 136, 189, 0.4);
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+}

@@ -1,0 +1,1538 @@
+/* ==========================================
+   SAIL VRMS - PROFESSIONAL REQUEST PAGE
+   CORPORATE NAVY / STEEL BLUE THEME
+   STICKY HEADER ENABLED
+========================================== */
+
+:root {
+
+    --navy: #0a1e35;
+    --navy-light: #123453;
+    --navy-medium: #194b73;
+
+    --blue: #247bb5;
+    --blue-light: #eaf4fb;
+
+    --text: #1b3047;
+    --muted: #7b8b9e;
+
+    --border: #e1e8f0;
+    --background: #f3f6fa;
+
+    --white: #ffffff;
+
+    --danger: #c43d4a;
+
+    --shadow: 0 12px 35px rgba(12, 39, 66, 0.075);
+
+}
+
+
+/* ==========================================
+   GLOBAL RESET
+========================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    font-family: 'Inter', sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 8% 15%,
+            rgba(42, 126, 181, 0.08),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            #f4f7fb,
+            #edf2f8
+        );
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+}
+
+
+svg {
+
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    flex-shrink: 0;
+
+}
+
+
+/* ==========================================
+   STICKY HEADER
+   REMAINS VISIBLE WHILE SCROLLING
+========================================== */
+
+.header {
+
+    width: 100%;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    background: linear-gradient(
+        110deg,
+        #07172b,
+        #102e4e 60%,
+        #17486d
+    );
+
+    color: #fff;
+
+    padding: 17px 5.5%;
+
+    box-shadow: 0 5px 22px rgba(5, 25, 45, 0.19);
+
+    overflow: hidden;
+
+    /* Smooth translucent appearance */
+
+    isolation: isolate;
+
+}
+
+
+/* HEADER DECORATION */
+
+.header::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: -80px;
+
+    top: -120px;
+
+    width: 350px;
+
+    height: 300px;
+
+    border: 1px solid rgba(255,255,255,0.07);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 35px rgba(255,255,255,0.025),
+        0 0 0 75px rgba(255,255,255,0.02);
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+
+/* HEADER INNER */
+
+.header-inner {
+
+    max-width: 1450px;
+
+    margin: auto;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+/* ==========================================
+   BRAND
+========================================== */
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+}
+
+
+.brand-logo {
+
+    width: 55px;
+
+    height: 55px;
+
+    padding: 6px;
+
+    border-radius: 12px;
+
+    background: #fff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.16);
+
+    flex-shrink: 0;
+
+}
+
+
+.brand-logo img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+}
+
+
+.brand-text h2 {
+
+    color: #fff;
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.35px;
+
+}
+
+
+.brand-text h2 span {
+
+    font-weight: 600;
+
+}
+
+
+.brand-text p {
+
+    color: #bdcfe0;
+
+    font-size: 10px;
+
+    margin-top: 5px;
+
+    letter-spacing: 0.3px;
+
+}
+
+
+/* ==========================================
+   DASHBOARD LINK
+========================================== */
+
+.dashboard-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    color: #fff;
+
+    text-decoration: none;
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.24);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    transition: 0.25s ease;
+
+    white-space: nowrap;
+
+}
+
+
+.dashboard-link svg {
+
+    width: 17px;
+
+    height: 17px;
+
+}
+
+
+.dashboard-link:hover {
+
+    background: #fff;
+
+    color: var(--navy);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.container {
+
+    width: 92%;
+
+    max-width: 1180px;
+
+    margin: 37px auto 25px;
+
+}
+
+
+/* ==========================================
+   PAGE HEADING
+========================================== */
+
+.page-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-bottom: 26px;
+
+}
+
+
+.heading-icon {
+
+    width: 61px;
+
+    height: 61px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #102f50,
+        #247db7
+    );
+
+    color: #fff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-shadow: 0 8px 20px rgba(25, 94, 143, 0.2);
+
+    flex-shrink: 0;
+
+}
+
+
+.heading-icon svg {
+
+    width: 29px;
+
+    height: 29px;
+
+    stroke-width: 1.7;
+
+}
+
+
+.heading-content {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+
+.page-label {
+
+    color: #2779ae;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.8px;
+
+    display: block;
+
+    margin-bottom: 6px;
+
+}
+
+
+.heading-content h1 {
+
+    color: var(--navy);
+
+    font-size: 26px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.7px;
+
+    margin-bottom: 6px;
+
+}
+
+
+.heading-content p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================================
+   HEADING STATUS
+========================================== */
+
+.heading-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 10px 14px;
+
+    border-radius: 30px;
+
+    border: 1px solid #dce8f1;
+
+    background: rgba(255,255,255,0.8);
+
+    color: #45627d;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+}
+
+
+.status-dot {
+
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #19a477;
+
+    box-shadow: 0 0 0 4px rgba(25,164,119,0.12);
+
+    flex-shrink: 0;
+
+}
+
+
+/* ==========================================
+   FORM CARD
+========================================== */
+
+.form-card {
+
+    background: var(--white);
+
+    border: 1px solid #e1e8f0;
+
+    border-radius: 15px;
+
+    padding: 32px 36px;
+
+    box-shadow: var(--shadow);
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+.form-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    right: 0;
+
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #102e4e,
+        #247bb5,
+        #6cb9df
+    );
+
+}
+
+
+/* ==========================================
+   FORM CARD TOP
+========================================== */
+
+.form-card-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding-bottom: 24px;
+
+    margin-bottom: 27px;
+
+    border-bottom: 1px solid #edf1f5;
+
+}
+
+
+.form-overline {
+
+    color: #287bad;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.6px;
+
+    margin-bottom: 7px;
+
+}
+
+
+.form-card-top h2 {
+
+    color: var(--navy);
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.4px;
+
+    margin-bottom: 6px;
+
+}
+
+
+.form-card-top p {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+}
+
+
+.form-card-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 12px;
+
+    background: #edf5fb;
+
+    color: #236b9e;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+}
+
+
+.form-card-icon svg {
+
+    width: 23px;
+
+    height: 23px;
+
+}
+
+
+/* ==========================================
+   ERROR MESSAGE
+========================================== */
+
+.form-error {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 13px 15px;
+
+    margin-bottom: 24px;
+
+    border: 1px solid #f0c8cd;
+
+    border-left: 4px solid var(--danger);
+
+    border-radius: 8px;
+
+    background: #fff4f4;
+
+    color: #a52f3b;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+.error-icon {
+
+    width: 21px;
+
+    height: 21px;
+
+    border-radius: 50%;
+
+    background: var(--danger);
+
+    color: #fff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-weight: 800;
+
+    flex-shrink: 0;
+
+}
+
+
+/* ==========================================
+   FORM SECTIONS
+========================================== */
+
+.form-section {
+
+    margin-bottom: 31px;
+
+}
+
+
+.section-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding-bottom: 16px;
+
+    margin-bottom: 21px;
+
+    border-bottom: 1px solid #edf1f5;
+
+}
+
+
+.section-number {
+
+    width: 40px;
+
+    height: 40px;
+
+    border-radius: 11px;
+
+    background: linear-gradient(
+        145deg,
+        #102e4e,
+        #1c6196
+    );
+
+    color: #fff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    box-shadow: 0 5px 12px rgba(16, 55, 87, 0.16);
+
+    flex-shrink: 0;
+
+}
+
+
+.section-title {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+
+.section-title h3 {
+
+    color: #193953;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    margin-bottom: 5px;
+
+}
+
+
+.section-title p {
+
+    color: #8997a7;
+
+    font-size: 10px;
+
+}
+
+
+.section-icon {
+
+    width: 36px;
+
+    height: 36px;
+
+    border-radius: 10px;
+
+    background: #f0f6fb;
+
+    color: #367ba9;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+}
+
+
+.section-icon svg {
+
+    width: 19px;
+
+    height: 19px;
+
+}
+
+
+/* ==========================================
+   FORM GRID AND FIELDS
+========================================== */
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 24px;
+
+    row-gap: 20px;
+
+}
+
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+}
+
+
+.form-group.full-width {
+
+    grid-column: 1 / -1;
+
+}
+
+
+.form-group label {
+
+    color: #344b62;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+}
+
+
+.form-group label span,
+.required-note span {
+
+    color: #d64b57;
+
+    font-weight: 800;
+
+}
+
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+
+    width: 100%;
+
+    min-height: 45px;
+
+    padding: 11px 13px;
+
+    border: 1px solid #dce5ed;
+
+    border-radius: 8px;
+
+    background: #f9fbfd;
+
+    color: #263d54;
+
+    font-family: 'Inter', sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    outline: none;
+
+    transition: 0.2s ease;
+
+}
+
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+
+    color: #a2afbd;
+
+    font-weight: 400;
+
+}
+
+
+.form-group select {
+
+    cursor: pointer;
+
+}
+
+
+.form-group textarea {
+
+    min-height: 112px;
+
+    resize: vertical;
+
+    line-height: 1.7;
+
+}
+
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+
+    border-color: #b5ccde;
+
+    background: #fff;
+
+}
+
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+
+    border-color: #3688bd;
+
+    background: #fff;
+
+    box-shadow: 0 0 0 3px rgba(54, 136, 189, 0.12);
+
+}
+
+
+.form-group input[readonly] {
+
+    background: #eff4f8;
+
+    border-color: #e0e8ef;
+
+    color: #5c7186;
+
+    cursor: not-allowed;
+
+    font-weight: 600;
+
+}
+
+
+.form-group small {
+
+    color: #8d9aaa;
+
+    font-size: 9px;
+
+    margin-top: 6px;
+
+    line-height: 1.5;
+
+}
+
+
+/* ==========================================
+   FORM FOOTER
+========================================== */
+
+.form-footer {
+
+    border-top: 1px solid #e9eef3;
+
+    padding-top: 22px;
+
+    margin-top: 31px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+
+.required-note {
+
+    color: #8997a6;
+
+    font-size: 10px;
+
+}
+
+
+.form-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+}
+
+
+.reset-btn,
+.submit-btn {
+
+    min-height: 43px;
+
+    padding: 0 18px;
+
+    border-radius: 8px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    font-family: 'Inter', sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: 0.23s ease;
+
+}
+
+
+.reset-btn svg,
+.submit-btn svg {
+
+    width: 16px;
+
+    height: 16px;
+
+}
+
+
+.reset-btn {
+
+    background: #fff;
+
+    color: #536a80;
+
+    border: 1px solid #d8e2eb;
+
+}
+
+
+.reset-btn:hover {
+
+    background: #f1f5f8;
+
+    border-color: #b9c9d8;
+
+    transform: translateY(-2px);
+
+}
+
+
+.submit-btn {
+
+    color: #fff;
+
+    background: linear-gradient(
+        110deg,
+        #102e4e,
+        #1b6da7
+    );
+
+    border: 1px solid #185783;
+
+    box-shadow: 0 5px 13px rgba(23, 91, 140, 0.18);
+
+}
+
+
+.submit-btn:hover {
+
+    background: linear-gradient(
+        110deg,
+        #091f37,
+        #155a8e
+    );
+
+    box-shadow: 0 8px 18px rgba(23, 91, 140, 0.25);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ==========================================
+   PAGE FOOTER
+========================================== */
+
+.page-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 22px 4px 10px;
+
+    color: #8997a6;
+
+    font-size: 9px;
+
+}
+
+
+.page-footer span {
+
+    color: #9aa7b5;
+
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 850px) {
+
+    .container {
+
+        width: 94%;
+
+        margin-top: 29px;
+
+    }
+
+
+    .form-card {
+
+        padding: 27px 25px;
+
+    }
+
+
+    .heading-content h1 {
+
+        font-size: 23px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 650px) {
+
+
+    /* MOBILE HEADER */
+
+    .header {
+
+        padding: 13px 4%;
+
+    }
+
+
+    .header-inner {
+
+        flex-wrap: wrap;
+
+        gap: 13px;
+
+    }
+
+
+    .brand {
+
+        gap: 10px;
+
+    }
+
+
+    .brand-logo {
+
+        width: 45px;
+
+        height: 45px;
+
+    }
+
+
+    .brand-text h2 {
+
+        font-size: 12px;
+
+    }
+
+
+    .brand-text p {
+
+        font-size: 9px;
+
+    }
+
+
+    .dashboard-link {
+
+        margin-left: auto;
+
+        padding: 9px 11px;
+
+        font-size: 10px;
+
+    }
+
+
+    /* MAIN CONTAINER */
+
+    .container {
+
+        width: 92%;
+
+        margin-top: 24px;
+
+    }
+
+
+    /* PAGE HEADING */
+
+    .page-heading {
+
+        align-items: flex-start;
+
+        gap: 12px;
+
+        flex-wrap: wrap;
+
+    }
+
+
+    .heading-icon {
+
+        width: 49px;
+
+        height: 49px;
+
+    }
+
+
+    .heading-icon svg {
+
+        width: 24px;
+
+        height: 24px;
+
+    }
+
+
+    .heading-content h1 {
+
+        font-size: 20px;
+
+    }
+
+
+    .heading-content p {
+
+        font-size: 10px;
+
+    }
+
+
+    .heading-status {
+
+        margin-left: 61px;
+
+        padding: 8px 11px;
+
+        font-size: 9px;
+
+    }
+
+
+    /* FORM CARD */
+
+    .form-card {
+
+        padding: 23px 17px;
+
+        border-radius: 12px;
+
+    }
+
+
+    .form-card-top {
+
+        margin-bottom: 22px;
+
+        padding-bottom: 19px;
+
+    }
+
+
+    .form-card-top h2 {
+
+        font-size: 16px;
+
+    }
+
+
+    .form-card-top p {
+
+        font-size: 10px;
+
+    }
+
+
+    .form-card-icon {
+
+        width: 40px;
+
+        height: 40px;
+
+    }
+
+
+    /* FORM SECTIONS */
+
+    .section-number {
+
+        width: 35px;
+
+        height: 35px;
+
+    }
+
+
+    .section-title h3 {
+
+        font-size: 12px;
+
+    }
+
+
+    .section-title p {
+
+        font-size: 9px;
+
+    }
+
+
+    .section-icon {
+
+        width: 32px;
+
+        height: 32px;
+
+    }
+
+
+    /* FORM GRID */
+
+    .form-grid {
+
+        grid-template-columns: 1fr;
+
+        row-gap: 16px;
+
+    }
+
+
+    .form-group.full-width {
+
+        grid-column: auto;
+
+    }
+
+
+    /* FORM BUTTONS */
+
+    .form-footer {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 15px;
+
+    }
+
+
+    .form-actions {
+
+        width: 100%;
+
+    }
+
+
+    .reset-btn,
+    .submit-btn {
+
+        flex: 1;
+
+        padding: 0 9px;
+
+        font-size: 10px;
+
+    }
+
+
+    /* FOOTER */
+
+    .page-footer {
+
+        flex-direction: column;
+
+        text-align: center;
+
+        gap: 7px;
+
+    }
+
+}
+
+
+/* ==========================================
+   EXTRA SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+
+    .brand-text h2 {
+
+        font-size: 10px;
+
+    }
+
+
+    .brand-text p {
+
+        font-size: 8px;
+
+    }
+
+
+    .dashboard-link {
+
+        font-size: 9px;
+
+        padding: 8px;
+
+    }
+
+
+    .heading-content h1 {
+
+        font-size: 18px;
+
+    }
+
+
+    .form-card {
+
+        padding: 20px 13px;
+
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+button:focus-visible,
+a:focus-visible {
+
+    outline: 3px solid rgba(54, 136, 189, 0.4);
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+}
