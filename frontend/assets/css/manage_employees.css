@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 /* =========================================
@@ -291,24 +292,17 @@ svg {
 
 .topbar {
     min-height: 88px;
-
     position: sticky;
     top: 0;
     z-index: 800;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-
     padding: 15px 38px;
-
     background: rgba(255, 255, 255, 0.97);
-
     border-bottom: 1px solid var(--border);
-
     box-shadow: 0 4px 15px rgba(16, 44, 80, 0.06);
-
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
 }
@@ -1097,7 +1091,63 @@ svg {
     line-height: 1.5;
 }
 
-/* MODAL FOOTER */
+/* =========================================
+   PASSWORD SHOW / HIDE TOGGLE
+========================================= */
+
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    padding-right: 48px !important;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+
+    color: #718096;
+    font-size: 16px;
+
+    cursor: pointer;
+    border-radius: 6px;
+
+    transition: color 0.2s ease,
+                background 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: #247bb5;
+    background: #eef5fb;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #247bb5;
+    outline-offset: 2px;
+}
+
+.password-toggle i {
+    pointer-events: none;
+}
+
+/* =========================================
+   MODAL FOOTER
+========================================= */
 
 .modal-footer {
     display: flex;

@@ -1,8 +1,9 @@
 
 <?php
-// =============================================
-// SAIL VRMS - MANAGE EMPLOYEES BACKEND
-// =============================================
+// ==================================================
+// SAIL - SALEM STEEL PLANT
+// VRMS - MANAGE EMPLOYEES BACKEND
+// ==================================================
 
 require_once __DIR__ . "/../includes/auth_check.php";
 require_once __DIR__ . "/../config/database.php";
@@ -11,9 +12,9 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// =============================================
+// ==================================================
 // ADMIN ACCESS ONLY
-// =============================================
+// ==================================================
 
 $role = strtoupper(trim($_SESSION["role"] ?? ""));
 
@@ -22,38 +23,82 @@ if ($role !== "ADMIN") {
     exit;
 }
 
-// =============================================
+// ==================================================
 // ADMIN DETAILS
-// =============================================
+// ==================================================
 
 $name = $_SESSION["employee_name"] ?? "Administrator";
 $employeeId = $_SESSION["employee_id"] ?? "";
 $department = $_SESSION["department"] ?? "Administration";
 
+// ==================================================
+// ESCAPE FUNCTION
+// ==================================================
+
 function e($value)
 {
-    return htmlspecialchars((string)($value ?? ""), ENT_QUOTES, "UTF-8");
+    return htmlspecialchars(
+        (string)($value ?? ""),
+        ENT_QUOTES,
+        "UTF-8"
+    );
 }
 
-$roles = ["EMPLOYEE", "USER", "HOD", "CGM", "ED", "ADMIN"];
-$statuses = ["ACTIVE", "INACTIVE"];
+// ==================================================
+// EMPLOYEE ROLES
+// ==================================================
 
-// =============================================
+// Roles displayed in the Add Employee / Edit Employee dropdown.
+// USER is intentionally excluded.
+
+$roles = [
+    "EMPLOYEE",
+    "HOD",
+    "CGM",
+    "ED",
+    "ADMIN"
+];
+
+// All roles supported internally.
+// Existing USER accounts are still supported.
+
+$validRoles = [
+    "EMPLOYEE",
+    "USER",
+    "HOD",
+    "CGM",
+    "ED",
+    "ADMIN"
+];
+
+$statuses = [
+    "ACTIVE",
+    "INACTIVE"
+];
+
+// ==================================================
 // CSRF TOKEN
-// =============================================
+// ==================================================
 
 if (empty($_SESSION["csrf_token"])) {
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
 
-// =============================================
+// ==================================================
 // FLASH NOTIFICATION
-// =============================================
+// ==================================================
 
 $message = $_SESSION["flash_message"] ?? "";
 $messageType = $_SESSION["flash_type"] ?? "";
 
-unset($_SESSION["flash_message"], $_SESSION["flash_type"]);
+unset(
+    $_SESSION["flash_message"],
+    $_SESSION["flash_type"]
+);
+
+// ==================================================
+// REDIRECT WITH MESSAGE
+// ==================================================
 
 function redirectWithMessage($message, $type = "success")
 {
@@ -64,9 +109,9 @@ function redirectWithMessage($message, $type = "success")
     exit;
 }
 
-// =============================================
+// ==================================================
 // CHECK OPTIONAL CREATED_AT COLUMN
-// =============================================
+// ==================================================
 
 $hasCreatedAt = false;
 
@@ -78,11 +123,15 @@ if ($columnResult && $columnResult->num_rows > 0) {
     $hasCreatedAt = true;
 }
 
-// =============================================
+// ==================================================
 // ADD / UPDATE EMPLOYEE
-// =============================================
+// ==================================================
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    // --------------------------------------------------
+    // CSRF VALIDATION
+    // --------------------------------------------------
 
     $token = $_POST["csrf_token"] ?? "";
 
@@ -96,6 +145,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         );
     }
 
+    // --------------------------------------------------
+    // GET FORM VALUES
+    // --------------------------------------------------
+
     $action = $_POST["action"] ?? "";
 
     $empId = trim($_POST["employee_id"] ?? "");
@@ -105,11 +158,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $empStatus = strtoupper(trim($_POST["status"] ?? ""));
     $password = $_POST["password"] ?? "";
 
+    // --------------------------------------------------
+    // BASIC VALIDATION
+    // --------------------------------------------------
+
     if (
         $empId === "" ||
         $fullName === "" ||
         $empDepartment === "" ||
-        !in_array($empRole, $roles, true) ||
+        !in_array($empRole, $validRoles, true) ||
         !in_array($empStatus, $statuses, true)
     ) {
         redirectWithMessage(
@@ -117,6 +174,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             "error"
         );
     }
+
+    // --------------------------------------------------
+    // ADMIN STATUS VALIDATION
+    // --------------------------------------------------
 
     if ($empRole === "ADMIN" && $empStatus !== "ACTIVE") {
         redirectWithMessage(
@@ -127,11 +188,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     try {
 
-        // =====================================
+        // ==================================================
         // ADD EMPLOYEE
-        // =====================================
+        // ==================================================
 
         if ($action === "add") {
+
+            // Prevent creating new USER accounts.
+
+            if ($empRole === "USER") {
+                redirectWithMessage(
+                    "USER role cannot be assigned when adding a new employee.",
+                    "error"
+                );
+            }
+
+            // --------------------------------------------------
+            // PASSWORD VALIDATION
+            // --------------------------------------------------
 
             if (strlen($password) < 8) {
                 redirectWithMessage(
@@ -140,7 +214,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 );
             }
 
-            // Check duplicate employee ID
+            // --------------------------------------------------
+            // CHECK DUPLICATE EMPLOYEE ID
+            // --------------------------------------------------
+
             $check = $conn->prepare(
                 "SELECT id
                  FROM employees
@@ -157,6 +234,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $check->bind_result($existingId);
 
             $duplicate = $check->fetch();
+
             $check->close();
 
             if ($duplicate) {
@@ -166,10 +244,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 );
             }
 
+            // --------------------------------------------------
+            // HASH PASSWORD
+            // --------------------------------------------------
+
             $passwordHash = password_hash(
                 $password,
                 PASSWORD_DEFAULT
             );
+
+            // --------------------------------------------------
+            // INSERT EMPLOYEE
+            // --------------------------------------------------
 
             $insert = $conn->prepare(
                 "INSERT INTO employees
@@ -199,6 +285,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             );
 
             if ($insert->execute()) {
+
                 $insert->close();
 
                 redirectWithMessage(
@@ -215,11 +302,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             );
         }
 
-        // =====================================
+        // ==================================================
         // UPDATE EMPLOYEE
-        // =====================================
+        // ==================================================
 
         elseif ($action === "update") {
+
+            // --------------------------------------------------
+            // RECORD ID
+            // --------------------------------------------------
 
             $recordId = (int)($_POST["record_id"] ?? 0);
 
@@ -230,7 +321,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 );
             }
 
-            // Fetch existing employee
+            // --------------------------------------------------
+            // FETCH EXISTING EMPLOYEE
+            // --------------------------------------------------
+
             $getEmployee = $conn->prepare(
                 "SELECT employee_id, role, status
                  FROM employees
@@ -262,21 +356,43 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 );
             }
 
-            // Preserve ADMIN / USER roles when editing.
-            // These roles are hidden in the frontend dropdown.
             $existingRoleUpper = strtoupper($existingRole);
 
+            // --------------------------------------------------
+            // PRESERVE EXISTING ADMIN / USER ROLES
+            // --------------------------------------------------
+
             if (
-                in_array($existingRoleUpper, ["ADMIN", "USER"], true) &&
-                $empRole !== $existingRoleUpper
+                in_array(
+                    $existingRoleUpper,
+                    ["ADMIN", "USER"],
+                    true
+                )
             ) {
+
+                // Existing ADMIN / USER role cannot be changed.
+
+                if ($empRole !== $existingRoleUpper) {
+                    redirectWithMessage(
+                        "The role of this account cannot be changed here.",
+                        "error"
+                    );
+                }
+
+            } elseif ($empRole === "USER") {
+
+                // Prevent assigning USER to another employee.
+
                 redirectWithMessage(
-                    "The role of this account cannot be changed here.",
+                    "USER role cannot be assigned to another employee.",
                     "error"
                 );
             }
 
-            // Prevent admin from changing own role or status
+            // --------------------------------------------------
+            // PREVENT ADMIN FROM CHANGING OWN ROLE / STATUS
+            // --------------------------------------------------
+
             if ($existingEmployeeId === $employeeId) {
 
                 if (
@@ -290,7 +406,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 }
             }
 
-            // Check duplicate employee ID
+            // --------------------------------------------------
+            // CHECK DUPLICATE EMPLOYEE ID
+            // --------------------------------------------------
+
             $check = $conn->prepare(
                 "SELECT id
                  FROM employees
@@ -303,11 +422,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 throw new Exception($conn->error);
             }
 
-            $check->bind_param("si", $empId, $recordId);
+            $check->bind_param(
+                "si",
+                $empId,
+                $recordId
+            );
+
             $check->execute();
             $check->bind_result($duplicateId);
 
             $duplicate = $check->fetch();
+
             $check->close();
 
             if ($duplicate) {
@@ -317,7 +442,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 );
             }
 
-            // Update with new password
+            // --------------------------------------------------
+            // UPDATE WITH NEW PASSWORD
+            // --------------------------------------------------
+
             if ($password !== "") {
 
                 if (strlen($password) < 8) {
@@ -360,7 +488,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             } else {
 
-                // Update without changing password
+                // --------------------------------------------------
+                // UPDATE WITHOUT CHANGING PASSWORD
+                // --------------------------------------------------
+
                 $update = $conn->prepare(
                     "UPDATE employees
                      SET employee_id = ?,
@@ -386,7 +517,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 );
             }
 
+            // --------------------------------------------------
+            // EXECUTE UPDATE
+            // --------------------------------------------------
+
             if ($update->execute()) {
+
                 $update->close();
 
                 redirectWithMessage(
@@ -403,7 +539,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             );
         }
 
+        // ==================================================
+        // INVALID ACTION
+        // ==================================================
+
         else {
+
             redirectWithMessage(
                 "Invalid request action.",
                 "error"
@@ -424,9 +565,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-// =============================================
+// ==================================================
 // SEARCH EMPLOYEES
-// =============================================
+// ==================================================
 
 $search = trim($_GET["search"] ?? "");
 
@@ -445,6 +586,10 @@ if ($hasCreatedAt) {
     $selectColumns .= ", created_at";
 }
 
+// ==================================================
+// SEARCH WITH FILTER
+// ==================================================
+
 if ($search !== "") {
 
     $searchValue = "%" . $search . "%";
@@ -462,7 +607,12 @@ if ($search !== "") {
     $stmt = $conn->prepare($sql);
 
     if (!$stmt) {
-        error_log("Employee search prepare error: " . $conn->error);
+
+        error_log(
+            "Employee search prepare error: " .
+            $conn->error
+        );
+
         $stmt = false;
     }
 
@@ -477,6 +627,10 @@ if ($search !== "") {
         );
 
         if ($stmt->execute()) {
+
+            // --------------------------------------------------
+            // WHEN CREATED_AT COLUMN EXISTS
+            // --------------------------------------------------
 
             if ($hasCreatedAt) {
 
@@ -504,6 +658,10 @@ if ($search !== "") {
                 }
 
             } else {
+
+                // --------------------------------------------------
+                // WHEN CREATED_AT COLUMN DOES NOT EXIST
+                // --------------------------------------------------
 
                 $stmt->bind_result(
                     $rowId,
@@ -533,6 +691,10 @@ if ($search !== "") {
 
 } else {
 
+    // ==================================================
+    // DISPLAY ALL EMPLOYEES
+    // ==================================================
+
     $sql = "
         SELECT $selectColumns
         FROM employees
@@ -542,17 +704,23 @@ if ($search !== "") {
     $result = $conn->query($sql);
 
     if ($result) {
+
         while ($row = $result->fetch_assoc()) {
             $employees[] = $row;
         }
+
     } else {
-        error_log("Employee list query error: " . $conn->error);
+
+        error_log(
+            "Employee list query error: " .
+            $conn->error
+        );
     }
 }
 
-// =============================================
+// ==================================================
 // EMPLOYEE STATISTICS
-// =============================================
+// ==================================================
 
 $countQuery = $conn->query("
     SELECT
@@ -567,16 +735,21 @@ $counts = $countQuery
     : [];
 
 $totalEmployees = (int)($counts["total"] ?? 0);
+
 $activeEmployees = (int)($counts["active"] ?? 0);
+
 $inactiveEmployees = (int)($counts["inactive"] ?? 0);
 
-// =============================================
+// ==================================================
 // AVATAR INITIAL
-// =============================================
+// ==================================================
 
-$avatarInitial = strtoupper(substr(trim($name), 0, 1));
+$avatarInitial = strtoupper(
+    substr(trim($name), 0, 1)
+);
 
 if ($avatarInitial === "") {
     $avatarInitial = "A";
 }
+
 ?>
