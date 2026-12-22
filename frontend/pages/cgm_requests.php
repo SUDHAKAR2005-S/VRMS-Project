@@ -1,3 +1,4 @@
+
 <?php
 // ==================================================
 // SAIL - SALEM STEEL PLANT
@@ -104,7 +105,7 @@ if (!function_exists("cgmFormatTime")) {
 
     <title>CGM Pending Requests | SAIL - Salem Steel Plant</title>
 
-    <link rel="stylesheet" href="../assets/css/cgm_requests.css?v=11">
+    <link rel="stylesheet" href="../assets/css/cgm_requests.css?v=12">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -1268,8 +1269,7 @@ if (!function_exists("cgmFormatTime")) {
         <div class="modal-footer">
 
             <p>
-                Please verify all request details before forwarding
-                this requisition to the Executive Director (ED).
+                Review all request details carefully. You can forward the requisition to ED or reject it.
             </p>
 
             <div class="modal-actions">
@@ -1281,6 +1281,49 @@ if (!function_exists("cgmFormatTime")) {
                 >
                     Cancel
                 </button>
+
+                <!-- REJECT REQUEST -->
+
+                <form
+                    method="POST"
+                    action="cgm_requests.php"
+                    id="rejectRequestForm"
+                >
+
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="<?= cgmEscape($csrfToken) ?>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="request_id"
+                        id="rejectRequestId"
+                        value=""
+                    >
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="reject"
+                    >
+
+                    <button
+                        type="submit"
+                        class="confirm-reject-button"
+                        id="confirmRejectButton"
+                    >
+
+                        <span>✕</span>
+
+                        Reject Request
+
+                    </button>
+
+                </form>
+
+                <!-- FORWARD REQUEST TO ED -->
 
                 <form
                     method="POST"
@@ -1299,6 +1342,12 @@ if (!function_exists("cgmFormatTime")) {
                         name="request_id"
                         id="forwardRequestId"
                         value=""
+                    >
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="forward"
                     >
 
                     <button
@@ -1422,6 +1471,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const forwardRequestForm = document.getElementById("forwardRequestForm");
 
     const confirmForwardButton = document.getElementById("confirmForwardButton");
+
+    const rejectRequestId = document.getElementById("rejectRequestId");
+
+    const rejectRequestForm = document.getElementById("rejectRequestForm");
+
+    const confirmRejectButton = document.getElementById("confirmRejectButton");
 
     let previousFocusedElement = null;
 
@@ -1597,11 +1652,15 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         // ==================================================
-        // SET REQUEST ID FOR FORWARD ACTION
+        // SET REQUEST ID FOR FORWARD AND REJECT ACTIONS
         // ==================================================
 
         if (forwardRequestId) {
             forwardRequestId.value = details.request_id;
+        }
+
+        if (rejectRequestId) {
+            rejectRequestId.value = details.request_id;
         }
 
         if (confirmForwardButton) {
@@ -1610,6 +1669,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
             confirmForwardButton.innerHTML =
                 "<span>✓</span> Confirm &amp; Forward to ED";
+
+        }
+
+        if (confirmRejectButton) {
+
+            confirmRejectButton.disabled = false;
+
+            confirmRejectButton.innerHTML =
+                "<span>✕</span> Reject Request";
 
         }
 
@@ -1643,6 +1711,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (forwardRequestId) {
             forwardRequestId.value = "";
+        }
+
+        if (rejectRequestId) {
+            rejectRequestId.value = "";
         }
 
         if (previousFocusedElement) {
@@ -1742,7 +1814,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         forwardRequestForm.addEventListener("submit", function (event) {
 
-            if (!forwardRequestId.value) {
+            const requestId = forwardRequestId.value;
+
+            if (!requestId || !/^\d+$/.test(requestId)) {
 
                 event.preventDefault();
 
@@ -1751,9 +1825,66 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
+            const confirmed = confirm(
+                "Are you sure you want to forward Request #" +
+                requestId +
+                " to ED?"
+            );
+
+            if (!confirmed) {
+
+                event.preventDefault();
+
+                return;
+            }
+
             confirmForwardButton.disabled = true;
 
             confirmForwardButton.textContent = "Forwarding...";
+
+        });
+
+    }
+
+    // ==================================================
+    // CONFIRM REJECT REQUEST
+    // ==================================================
+
+    if (
+        rejectRequestForm &&
+        confirmRejectButton &&
+        rejectRequestId
+    ) {
+
+        rejectRequestForm.addEventListener("submit", function (event) {
+
+            const requestId = rejectRequestId.value;
+
+            if (!requestId || !/^\d+$/.test(requestId)) {
+
+                event.preventDefault();
+
+                alert("Invalid request. Please select a request again.");
+
+                return;
+            }
+
+            const confirmed = confirm(
+                "Are you sure you want to REJECT Request #" +
+                requestId +
+                "? This action cannot be undone."
+            );
+
+            if (!confirmed) {
+
+                event.preventDefault();
+
+                return;
+            }
+
+            confirmRejectButton.disabled = true;
+
+            confirmRejectButton.textContent = "Rejecting...";
 
         });
 

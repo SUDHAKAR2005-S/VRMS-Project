@@ -1,8 +1,10 @@
+
 <?php
 // ==================================================
 // SAIL - SALEM STEEL PLANT
 // HOD PENDING VEHICLE REQUESTS - BACKEND
 // HOD → CGM → ED
+// FORWARD + REJECT
 // ==================================================
 
 require_once __DIR__ . "/../includes/auth_check.php";
@@ -81,17 +83,17 @@ if (empty($_SESSION["csrf_token"])) {
 $csrfToken = $_SESSION["csrf_token"];
 
 // ==================================================
-// 4. HANDLE HOD FORWARD REQUEST
+// 4. HANDLE HOD FORWARD / REJECT REQUEST
 // ==================================================
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $csrfToken = $_POST["csrf_token"] ?? "";
+    $postedToken = $_POST["csrf_token"] ?? "";
     $sessionToken = $_SESSION["csrf_token"] ?? "";
 
     if (
         empty($sessionToken) ||
-        !hash_equals($sessionToken, $csrfToken)
+        !hash_equals($sessionToken, $postedToken)
     ) {
 
         $_SESSION["hod_message"] = [
@@ -119,79 +121,159 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
     }
 
+    $action = strtolower(trim($_POST["action"] ?? "forward"));
+
     // ==================================================
-    // FORWARD HOD REQUEST TO CGM
+    // 4A. REJECT REQUEST
     // ==================================================
 
-    $updateSql = "
-        UPDATE vehicle_requests AS vr
+    if ($action === "reject") {
 
-        INNER JOIN approval_hierarchy AS ah
-            ON ah.hod_employee_id = vr.hod_employee_id
+        // Only the assigned HOD can reject a Pending request.
 
-        SET
-            vr.hod_status = 'Forwarded',
-            vr.hod_forwarded_at = NOW(),
-            vr.cgm_employee_id = ah.cgm_employee_id,
-            vr.ed_employee_id = ah.ed_employee_id
+        $rejectSql = "
+            UPDATE vehicle_requests
+            SET
+                hod_status = 'Rejected',
+                overall_status = 'Rejected'
+            WHERE
+                request_id = ?
+                AND hod_employee_id = ?
+                AND hod_status = 'Pending'
+        ";
 
-        WHERE
-            vr.request_id = ?
-            AND vr.hod_employee_id = ?
-            AND vr.hod_status = 'Pending'
-            AND ah.cgm_employee_id IS NOT NULL
-            AND ah.cgm_employee_id <> ''
-            AND ah.ed_employee_id IS NOT NULL
-            AND ah.ed_employee_id <> ''
-    ";
+        $rejectStmt = $conn->prepare($rejectSql);
 
-    $updateStmt = $conn->prepare($updateSql);
+        if (!$rejectStmt) {
 
-    if (!$updateStmt) {
-
-        error_log("HOD Update Prepare Error: " . $conn->error);
-
-        $_SESSION["hod_message"] = [
-            "type" => "error",
-            "text" => "Unable to process this request. Please try again."
-        ];
-
-    } else {
-
-        $updateStmt->bind_param(
-            "is",
-            $requestId,
-            $employeeId
-        );
-
-        if ($updateStmt->execute()) {
-
-            if ($updateStmt->affected_rows === 1) {
-
-                $_SESSION["hod_message"] = [
-                    "type" => "success",
-                    "text" => "Request #" . $requestId . " successfully forwarded to CGM."
-                ];
-
-            } else {
-
-                $_SESSION["hod_message"] = [
-                    "type" => "error",
-                    "text" => "Request could not be forwarded. It may already have been processed, may not belong to you, or the approval hierarchy may not be configured."
-                ];
-            }
-
-        } else {
-
-            error_log("HOD Update Error: " . $updateStmt->error);
+            error_log("HOD Reject Prepare Error: " . $conn->error);
 
             $_SESSION["hod_message"] = [
                 "type" => "error",
-                "text" => "Something went wrong while forwarding the request."
+                "text" => "Unable to reject this request. Please try again."
             ];
+
+        } else {
+
+            $rejectStmt->bind_param(
+                "is",
+                $requestId,
+                $employeeId
+            );
+
+            if ($rejectStmt->execute()) {
+
+                if ($rejectStmt->affected_rows === 1) {
+
+                    $_SESSION["hod_message"] = [
+                        "type" => "success",
+                        "text" => "Request #" . $requestId . " has been rejected successfully."
+                    ];
+
+                } else {
+
+                    $_SESSION["hod_message"] = [
+                        "type" => "error",
+                        "text" => "Request could not be rejected. It may already have been processed or may not belong to you."
+                    ];
+                }
+
+            } else {
+
+                error_log("HOD Reject Execute Error: " . $rejectStmt->error);
+
+                $_SESSION["hod_message"] = [
+                    "type" => "error",
+                    "text" => "Something went wrong while rejecting the request."
+                ];
+            }
+
+            $rejectStmt->close();
         }
 
-        $updateStmt->close();
+    // ==================================================
+    // 4B. FORWARD REQUEST TO CGM
+    // ==================================================
+
+    } elseif ($action === "forward") {
+
+        $updateSql = "
+            UPDATE vehicle_requests AS vr
+
+            INNER JOIN approval_hierarchy AS ah
+                ON ah.hod_employee_id = vr.hod_employee_id
+
+            SET
+                vr.hod_status = 'Forwarded',
+                vr.hod_forwarded_at = NOW(),
+                vr.cgm_employee_id = ah.cgm_employee_id,
+                vr.ed_employee_id = ah.ed_employee_id
+
+            WHERE
+                vr.request_id = ?
+                AND vr.hod_employee_id = ?
+                AND vr.hod_status = 'Pending'
+                AND ah.cgm_employee_id IS NOT NULL
+                AND ah.cgm_employee_id <> ''
+                AND ah.ed_employee_id IS NOT NULL
+                AND ah.ed_employee_id <> ''
+        ";
+
+        $updateStmt = $conn->prepare($updateSql);
+
+        if (!$updateStmt) {
+
+            error_log("HOD Update Prepare Error: " . $conn->error);
+
+            $_SESSION["hod_message"] = [
+                "type" => "error",
+                "text" => "Unable to process this request. Please try again."
+            ];
+
+        } else {
+
+            $updateStmt->bind_param(
+                "is",
+                $requestId,
+                $employeeId
+            );
+
+            if ($updateStmt->execute()) {
+
+                if ($updateStmt->affected_rows === 1) {
+
+                    $_SESSION["hod_message"] = [
+                        "type" => "success",
+                        "text" => "Request #" . $requestId . " successfully forwarded to CGM."
+                    ];
+
+                } else {
+
+                    $_SESSION["hod_message"] = [
+                        "type" => "error",
+                        "text" => "Request could not be forwarded. It may already have been processed, may not belong to you, or the approval hierarchy may not be configured."
+                    ];
+                }
+
+            } else {
+
+                error_log("HOD Update Error: " . $updateStmt->error);
+
+                $_SESSION["hod_message"] = [
+                    "type" => "error",
+                    "text" => "Something went wrong while forwarding the request."
+                ];
+            }
+
+            $updateStmt->close();
+        }
+
+    } else {
+
+        $_SESSION["hod_message"] = [
+            "type" => "error",
+            "text" => "Invalid action. Please try again."
+        ];
     }
 
     header("Location: hod_requests.php");

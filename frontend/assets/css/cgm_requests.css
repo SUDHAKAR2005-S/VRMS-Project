@@ -1,3 +1,4 @@
+
 /* ==================================================
    SAIL VRMS - CGM REQUESTS
    COMPLETE STANDALONE STYLESHEET
@@ -2069,4 +2070,79 @@ body.sidebar-open {
         padding: 8px 9px;
         font-size: 9px;
     }
+}
+
+
+/* ==================================================
+   CGM REJECT REQUEST BUTTON
+================================================== */
+
+.confirm-reject-button {
+    min-height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 0 17px;
+
+    border: 1px solid #c83f4b;
+    border-radius: 8px;
+
+    background: linear-gradient(100deg, #df5962, #c83f4b);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(217,75,85,.14);
+
+    transition: .2s ease;
+}
+
+.confirm-reject-button:hover {
+    background: #b8323e;
+    border-color: #b8323e;
+
+    box-shadow: 0 6px 16px rgba(217,75,85,.22);
+
+    transform: translateY(-1px);
+}
+
+.confirm-reject-button span {
+    font-size: 14px;
+}
+
+.confirm-reject-button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.confirm-reject-button:focus-visible {
+    outline: 3px solid rgba(36,123,181,.3);
+    outline-offset: 3px;
+}
+
+/* ==================================================
+   REJECT BUTTON RESPONSIVE
+================================================== */
+
+@media (max-width: 650px) {
+
+    .modal-actions form {
+        width: 100%;
+    }
+
+    .confirm-reject-button,
+    .confirm-forward-button {
+        width: 100%;
+        min-height: 43px;
+    }
+
 }

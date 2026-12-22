@@ -1865,3 +1865,88 @@ body.modal-open {
     }
 
 }
+
+/* ==================================================
+   HOD REJECT REQUEST BUTTON
+================================================== */
+
+/* Keep modal action forms aligned */
+
+.modal-actions form {
+    display: flex;
+    margin: 0;
+}
+
+/* REJECT BUTTON */
+
+.confirm-reject-button {
+    min-height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 0 17px;
+
+    border: 1px solid #c83f4b;
+    border-radius: 8px;
+
+    background: linear-gradient(100deg, #df5962, #c83f4b);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(217,75,85,.14);
+
+    transition: .2s ease;
+}
+
+/* HOVER */
+
+.confirm-reject-button:hover {
+    background: #b8323e;
+    border-color: #b8323e;
+
+    box-shadow: 0 6px 16px rgba(217,75,85,.22);
+
+    transform: translateY(-1px);
+}
+
+/* BUTTON ICON */
+
+.confirm-forward-button span,
+.confirm-reject-button span {
+    font-size: 14px;
+}
+
+/* ==================================================
+   MOBILE RESPONSIVE
+================================================== */
+
+@media (max-width: 650px) {
+
+    .modal-actions form {
+        width: 100%;
+    }
+
+    .confirm-forward-button,
+    .confirm-reject-button {
+        width: 100%;
+        min-height: 43px;
+    }
+
+}
+
+/* ==================================================
+   ACCESSIBILITY
+================================================== */
+
+.confirm-reject-button:focus-visible {
+    outline: 3px solid rgba(72,180,232,.65);
+    outline-offset: 3px;
+}

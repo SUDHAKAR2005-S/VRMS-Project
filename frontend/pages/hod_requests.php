@@ -1,3 +1,4 @@
+
 <?php
 // ==================================================
 // SAIL - SALEM STEEL PLANT
@@ -37,7 +38,7 @@ $csrfToken = $_SESSION["csrf_token"] ?? "";
     <link rel="stylesheet" href="../assets/css/dashboard.css?v=34">
 
     <!-- HOD Page CSS -->
-    <link rel="stylesheet" href="../assets/css/hod_requests.css?v=5">
+    <link rel="stylesheet" href="../assets/css/hod_requests.css?v=6">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -1062,7 +1063,7 @@ $csrfToken = $_SESSION["csrf_token"] ?? "";
         <div class="modal-footer">
 
             <p>
-                Verify all request information before forwarding it to CGM.
+                Review all request information. You can forward the requisition to CGM or reject it.
             </p>
 
             <div class="modal-actions">
@@ -1074,6 +1075,48 @@ $csrfToken = $_SESSION["csrf_token"] ?? "";
                 >
                     Cancel
                 </button>
+
+                <!-- REJECT REQUEST -->
+
+                <form
+                    method="POST"
+                    action="hod_requests.php"
+                    id="rejectForm"
+                >
+
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="<?= hodEscape($csrfToken) ?>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="request_id"
+                        id="modalRejectRequestInput"
+                        value=""
+                    >
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="reject"
+                    >
+
+                    <button
+                        type="submit"
+                        class="confirm-reject-button"
+                    >
+
+                        <span>✕</span>
+
+                        Reject Request
+
+                    </button>
+
+                </form>
+
+                <!-- FORWARD REQUEST TO CGM -->
 
                 <form
                     method="POST"
@@ -1092,6 +1135,12 @@ $csrfToken = $_SESSION["csrf_token"] ?? "";
                         name="request_id"
                         id="modalRequestInput"
                         value=""
+                    >
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="forward"
                     >
 
                     <button
@@ -1211,7 +1260,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const forwardForm = document.getElementById("forwardForm");
 
+    const rejectForm = document.getElementById("rejectForm");
+
     const requestInput = document.getElementById("modalRequestInput");
+
+    const rejectRequestInput = document.getElementById("modalRejectRequestInput");
 
     const viewButtons = document.querySelectorAll(".view-details-button");
 
@@ -1364,9 +1417,11 @@ document.addEventListener("DOMContentLoaded", function () {
             details.request_time
         );
 
-        // SET REQUEST ID FOR FORWARD ACTION
+        // SET REQUEST ID FOR BOTH FORWARD AND REJECT ACTIONS
 
         requestInput.value = String(details.request_id);
+
+        rejectRequestInput.value = String(details.request_id);
 
         // SHOW MODAL
 
@@ -1395,6 +1450,8 @@ document.addEventListener("DOMContentLoaded", function () {
         document.body.classList.remove("modal-open");
 
         requestInput.value = "";
+
+        rejectRequestInput.value = "";
 
         if (previousButton) {
             previousButton.focus();
@@ -1514,6 +1571,42 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Are you sure you want to forward Request #" +
                 requestId +
                 " to CGM?"
+            );
+
+            if (!confirmed) {
+
+                event.preventDefault();
+
+            }
+
+        });
+
+    }
+
+    // ==================================================
+    // CONFIRM REJECT REQUEST
+    // ==================================================
+
+    if (rejectForm && rejectRequestInput) {
+
+        rejectForm.addEventListener("submit", function (event) {
+
+            const requestId = rejectRequestInput.value;
+
+            if (!requestId || !/^\d+$/.test(requestId)) {
+
+                event.preventDefault();
+
+                alert("Invalid request. Please select a request again.");
+
+                return;
+
+            }
+
+            const confirmed = confirm(
+                "Are you sure you want to REJECT Request #" +
+                requestId +
+                "? This action cannot be undone."
             );
 
             if (!confirmed) {

@@ -1,13 +1,9 @@
-<?php
 
+<?php
 // ==========================================
 // SAIL - SALEM STEEL PLANT
 // CREATE VEHICLE REQUEST FRONTEND
-// ==========================================
-
-
-// ==========================================
-// 1. AUTHENTICATION
+// EMPLOYEE / HOD / CGM ROLE-BASED FORM
 // ==========================================
 
 require_once __DIR__ . "/../../backend/includes/auth_check.php";
@@ -16,38 +12,77 @@ date_default_timezone_set("Asia/Kolkata");
 
 
 // ==========================================
-// 2. EMPLOYEE DETAILS
+// 1. EMPLOYEE DETAILS
 // ==========================================
 
 $name = $_SESSION["employee_name"] ?? "Employee";
-
 $employeeId = $_SESSION["employee_id"] ?? "";
-
 $department = $_SESSION["department"] ?? "Not assigned";
 
-
-// AUTOMATIC REQUEST DATE AND TIME
-
-$today = date("Y-m-d");
-
-$currentTime = date("H:i");
+$role = strtoupper(trim($_SESSION["role"] ?? "EMPLOYEE"));
 
 
 // ==========================================
-// 3. CSRF TOKEN
+// 2. ROLE-BASED APPROVER FIELD
 // ==========================================
 
-if (empty($_SESSION["csrf_token"])) {
+$isHod = ($role === "HOD");
+$isCgm = ($role === "CGM");
 
-    $_SESSION["csrf_token"] = bin2hex(
-        random_bytes(32)
-    );
+if ($isCgm) {
+
+    $approverLabel = "ED Employee ID";
+    $approverFieldName = "ed_employee_id";
+    $approverPlaceholder = "Enter ED Employee ID";
+    $approverHelp = "Enter the active Executive Director Employee ID.";
+
+} elseif ($isHod) {
+
+    $approverLabel = "CGM Employee ID";
+    $approverFieldName = "cgm_employee_id";
+    $approverPlaceholder = "Enter CGM Employee ID";
+    $approverHelp = "Enter the CGM Employee ID responsible for forwarding this request to ED.";
+
+} else {
+
+    $approverLabel = "HOD Employee ID";
+    $approverFieldName = "hod_employee_id";
+    $approverPlaceholder = "Enter HOD Employee ID";
+    $approverHelp = "Enter your department HOD Employee ID.";
 
 }
 
 
 // ==========================================
-// 4. ERROR MESSAGE
+// 3. DASHBOARD LINK
+// ==========================================
+
+$dashboardUrl = ($role === "ADMIN")
+    ? "admin_dashboard.php"
+    : "dashboard.php";
+
+
+// ==========================================
+// 4. DATE AND TIME
+// ==========================================
+
+$today = date("Y-m-d");
+$currentTime = date("H:i");
+
+
+// ==========================================
+// 5. CSRF TOKEN
+// ==========================================
+
+if (empty($_SESSION["csrf_token"])) {
+
+    $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
+
+}
+
+
+// ==========================================
+// 6. ERROR MESSAGE
 // ==========================================
 
 $error = $_SESSION["request_error"] ?? "";
@@ -56,17 +91,16 @@ unset($_SESSION["request_error"]);
 
 
 // ==========================================
-// 5. ESCAPE OUTPUT
+// 7. ESCAPE OUTPUT
 // ==========================================
 
-function e($value) {
-
+function e($value)
+{
     return htmlspecialchars(
         (string)($value ?? ""),
         ENT_QUOTES,
         "UTF-8"
     );
-
 }
 
 ?>
@@ -82,20 +116,16 @@ function e($value) {
 
     <title>Create Vehicle Request | SSP VRMS</title>
 
-
-    <!-- REQUEST PAGE CSS -->
-
-    <link rel="stylesheet" href="../assets/css/request.css?v=105">
-
-
-    <!-- GOOGLE FONTS -->
+    <link rel="stylesheet" href="../assets/css/request.css?v=107">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
 
 </head>
 
@@ -110,18 +140,16 @@ function e($value) {
 
     <div class="header-inner">
 
-
-        <!-- BRAND -->
-
         <div class="brand">
 
             <div class="brand-logo">
 
-                <img src="../assets/images/SAIL.png"
-                     alt="SAIL Logo">
+                <img
+                    src="../assets/images/SAIL.png"
+                    alt="SAIL Logo"
+                >
 
             </div>
-
 
             <div class="brand-text">
 
@@ -138,9 +166,7 @@ function e($value) {
         </div>
 
 
-        <!-- DASHBOARD LINK -->
-
-        <a href="admin_dashboard.php" class="dashboard-link">
+        <a href="<?= e($dashboardUrl) ?>" class="dashboard-link">
 
             <svg viewBox="0 0 24 24" aria-hidden="true">
 
@@ -151,7 +177,6 @@ function e($value) {
             <span>Dashboard</span>
 
         </a>
-
 
     </div>
 
@@ -171,7 +196,6 @@ function e($value) {
     ========================================== -->
 
     <section class="page-heading">
-
 
         <div class="heading-icon">
 
@@ -214,7 +238,6 @@ function e($value) {
 
         </div>
 
-
     </section>
 
 
@@ -229,7 +252,6 @@ function e($value) {
         <!-- FORM CARD HEADER -->
 
         <div class="form-card-top">
-
 
             <div class="form-card-heading">
 
@@ -258,7 +280,6 @@ function e($value) {
                 </svg>
 
             </div>
-
 
         </div>
 
@@ -311,11 +332,9 @@ function e($value) {
 
                 <div class="section-heading">
 
-
                     <div class="section-number">
                         01
                     </div>
-
 
                     <div class="section-title">
 
@@ -326,7 +345,6 @@ function e($value) {
                         </p>
 
                     </div>
-
 
                     <div class="section-icon">
 
@@ -340,13 +358,11 @@ function e($value) {
 
                     </div>
 
-
                 </div>
 
 
 
                 <div class="form-grid">
-
 
 
                     <!-- EMPLOYEE NAME -->
@@ -391,24 +407,28 @@ function e($value) {
 
 
 
-                    <!-- HOD EMPLOYEE ID -->
+                    <!-- ROLE-BASED APPROVER -->
 
                     <div class="form-group">
 
-                        <label for="hod_employee_id">
+                        <label for="approver_employee_id">
 
-                            HOD Employee ID <span>*</span>
+                            <?= e($approverLabel) ?> <span>*</span>
 
                         </label>
 
                         <input
                             type="text"
-                            id="hod_employee_id"
-                            name="hod_employee_id"
+                            id="approver_employee_id"
+                            name="<?= e($approverFieldName) ?>"
                             maxlength="50"
-                            placeholder="Enter HOD Employee ID"
+                            placeholder="<?= e($approverPlaceholder) ?>"
                             required
                         >
+
+                        <small>
+                            <?= e($approverHelp) ?>
+                        </small>
 
                     </div>
 
@@ -419,9 +439,7 @@ function e($value) {
                     <div class="form-group">
 
                         <label for="type_of_use">
-
                             Type of Use <span>*</span>
-
                         </label>
 
                         <select
@@ -434,29 +452,17 @@ function e($value) {
                                 Select type of use
                             </option>
 
-                            <option value="Official">
-                                Official
-                            </option>
+                            <option value="Official">Official</option>
 
-                            <option value="VIP">
-                                VIP
-                            </option>
+                            <option value="VIP">VIP</option>
 
-                            <option value="Guest">
-                                Guest
-                            </option>
+                            <option value="Guest">Guest</option>
 
-                            <option value="Inspection">
-                                Inspection
-                            </option>
+                            <option value="Inspection">Inspection</option>
 
-                            <option value="Emergency">
-                                Emergency
-                            </option>
+                            <option value="Emergency">Emergency</option>
 
-                            <option value="Other">
-                                Other
-                            </option>
+                            <option value="Other">Other</option>
 
                         </select>
 
@@ -517,9 +523,7 @@ function e($value) {
                     <div class="form-group">
 
                         <label for="vehicle_type">
-
                             Vehicle Type <span>*</span>
-
                         </label>
 
                         <select
@@ -532,21 +536,13 @@ function e($value) {
                                 Select vehicle
                             </option>
 
-                            <option value="Innova">
-                                Innova
-                            </option>
+                            <option value="Innova">Innova</option>
 
-                            <option value="Etios">
-                                Etios
-                            </option>
+                            <option value="Etios">Etios</option>
 
-                            <option value="Fortuner">
-                                Fortuner
-                            </option>
+                            <option value="Fortuner">Fortuner</option>
 
-                            <option value="Other">
-                                Other
-                            </option>
+                            <option value="Other">Other</option>
 
                         </select>
 
@@ -559,9 +555,7 @@ function e($value) {
                     <div class="form-group">
 
                         <label for="travel_date">
-
                             Travel Date <span>*</span>
-
                         </label>
 
                         <input
@@ -581,9 +575,7 @@ function e($value) {
                     <div class="form-group">
 
                         <label for="travel_time">
-
                             Travel Time <span>*</span>
-
                         </label>
 
                         <input
@@ -621,9 +613,7 @@ function e($value) {
                     <div class="form-group">
 
                         <label for="duration">
-
                             Number of Days <span>*</span>
-
                         </label>
 
                         <input
@@ -631,6 +621,7 @@ function e($value) {
                             id="duration"
                             name="duration"
                             min="1"
+                            max="365"
                             step="1"
                             placeholder="Enter number of days"
                             required
@@ -641,7 +632,6 @@ function e($value) {
                         </small>
 
                     </div>
-
 
 
                 </div>
@@ -660,11 +650,9 @@ function e($value) {
 
                 <div class="section-heading">
 
-
                     <div class="section-number">
                         02
                     </div>
-
 
                     <div class="section-title">
 
@@ -675,7 +663,6 @@ function e($value) {
                         </p>
 
                     </div>
-
 
                     <div class="section-icon">
 
@@ -689,7 +676,6 @@ function e($value) {
 
                     </div>
 
-
                 </div>
 
 
@@ -697,15 +683,12 @@ function e($value) {
                 <div class="form-grid">
 
 
-
                     <!-- REPORTING PLACE -->
 
                     <div class="form-group">
 
                         <label for="reporting_place">
-
                             Reporting Place <span>*</span>
-
                         </label>
 
                         <input
@@ -726,9 +709,7 @@ function e($value) {
                     <div class="form-group">
 
                         <label for="destination">
-
                             Destination <span>*</span>
-
                         </label>
 
                         <input
@@ -749,9 +730,7 @@ function e($value) {
                     <div class="form-group">
 
                         <label for="persons">
-
                             Number of Persons Travelling <span>*</span>
-
                         </label>
 
                         <input
@@ -765,7 +744,6 @@ function e($value) {
                         >
 
                     </div>
-
 
 
                 </div>
@@ -784,11 +762,9 @@ function e($value) {
 
                 <div class="section-heading">
 
-
                     <div class="section-number">
                         03
                     </div>
-
 
                     <div class="section-title">
 
@@ -799,7 +775,6 @@ function e($value) {
                         </p>
 
                     </div>
-
 
                     <div class="section-icon">
 
@@ -813,7 +788,6 @@ function e($value) {
 
                     </div>
 
-
                 </div>
 
 
@@ -821,15 +795,12 @@ function e($value) {
                 <div class="form-grid">
 
 
-
                     <!-- PURPOSE -->
 
                     <div class="form-group full-width">
 
                         <label for="purpose">
-
                             Purpose of Travel <span>*</span>
-
                         </label>
 
                         <textarea
@@ -868,7 +839,6 @@ function e($value) {
                     </div>
 
 
-
                 </div>
 
             </div>
@@ -893,7 +863,6 @@ function e($value) {
 
 
                 <div class="form-actions">
-
 
 
                     <!-- RESET BUTTON -->
@@ -933,7 +902,6 @@ function e($value) {
                         </svg>
 
                     </button>
-
 
 
                 </div>
