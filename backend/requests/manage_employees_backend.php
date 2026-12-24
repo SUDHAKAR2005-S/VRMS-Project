@@ -44,23 +44,23 @@ function e($value)
     );
 }
 
-// ==================================================
+// =============================================
 // EMPLOYEE ROLES
-// ==================================================
+// =============================================
 
-// Roles displayed in the Add Employee / Edit Employee dropdown.
-// USER is intentionally excluded.
+// Roles displayed in Add Employee / Edit Employee.
 
 $roles = [
     "EMPLOYEE",
     "HOD",
     "CGM",
     "ED",
+    "GARAGE",
     "ADMIN"
 ];
 
 // All roles supported internally.
-// Existing USER accounts are still supported.
+// USER is retained for existing accounts.
 
 $validRoles = [
     "EMPLOYEE",
@@ -68,12 +68,8 @@ $validRoles = [
     "HOD",
     "CGM",
     "ED",
-    "ADMIN"
-];
-
-$statuses = [
-    "ACTIVE",
-    "INACTIVE"
+    "ADMIN",
+    "GARAGE"
 ];
 
 // ==================================================

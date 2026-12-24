@@ -413,6 +413,10 @@ function addEmployeeEscape($value)
                                 <option value="ED" <?= ($_POST["role"] ?? "") === "ED" ? "selected" : "" ?>>
                                     ED
                                 </option>
+                                <option value="GARAGE"
+    <?= ($_POST["role"] ?? "") === "GARAGE" ? "selected" : "" ?>>
+    GARAGE
+</option>
 
                             </select>
 

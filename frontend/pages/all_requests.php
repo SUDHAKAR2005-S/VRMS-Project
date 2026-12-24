@@ -675,7 +675,6 @@ require_once __DIR__ . "/../../backend/requests/all_requests_backend.php";
 
                                         Next
                                         <i class="fa-solid fa-chevron-right"></i>
-
                                     </a>
 
                                 <?php else: ?>
